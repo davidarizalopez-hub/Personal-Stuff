@@ -57,8 +57,13 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
      - `titular`: el nombre del cargo de la oferta (si coincide con la experiencia real) más la especialidad.
        Ejemplo: "Gerente de Operaciones Logísticas | Transporte, Distribución y Comercio Exterior | 14 años".
      - `perfil`: de 4 a 6 líneas que respondan a los requisitos de la oferta usando sus mismas palabras
-       clave, sin afirmar nada que no esté en el perfil maestro.
-     - `logros_clave`: los 3 o 4 más relevantes para la oferta.
+       clave, sin afirmar nada que no esté en el perfil maestro. **Sin nombres de empresas** (regla de David,
+       29-nov-2026): cada empresa se describe por su actividad («una exportadora de banano», «una integradora de
+       seguridad electrónica e infraestructura TI», «una empresa de monitoreo vehicular para transporte de carga»,
+       «una empresa de ingeniería y construcción», «una multinacional de bebidas», «una compañía industrial con 4
+       plantas 24/7»), junto con las metas y los resultados que logró allí.
+     - `logros_clave`: los 3 o 4 más relevantes para la oferta, con la misma regla: sin nombres de empresas.
+       Los nombres van solo en «Experiencia laboral» y «Otras experiencias».
      - `competencias`: de 10 a 14, empezando por las que pide la oferta y David tiene.
      - `experiencia`: todos los cargos, en orden cronológico inverso. En los relevantes deja de 4 a 6 viñetas
        reordenadas por relevancia; en los menos relevantes, 2 o 3.

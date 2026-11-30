@@ -33,6 +33,10 @@ mkdir -p /tmp/trabajo && cd /tmp/trabajo
 - Cumple también las decisiones de David anotadas en `_reglas` del perfil maestro. Desde el 26-nov-2026, Energía Solar S.A.
   no va como experiencia laboral ni como empleo actual (ni en CV, ni en carta, ni en correo, ni con sus cifras). Solo puede
   aparecer en «otras experiencias» como la asesoría del proyecto de torre de control logística (08/2026–11/2026).
+- **Perfil profesional y logros destacados sin nombres de empresas** (David, 29-nov-2026): en el «quién soy» de los CV
+  (y en la sección de logros destacados) se dicen las metas y los resultados alcanzados y la actividad de cada empresa,
+  pero no su nombre. Los nombres solo van en «Experiencia laboral» y «Otras experiencias». En las cartas sí se pueden
+  nombrar las empresas.
 - Lean Six Sigma: David tiene formación (conceptos y estudios), **no** la certificación Green Belt. Nunca escribas «Green Belt»,
   «GB» ni «certificado»: usa «formación en Lean Six Sigma» (en inglés, «Lean Six Sigma training»).
 - Si una oferta exige algo que el candidato no tiene (por ejemplo, inglés C1, título de maestría o
