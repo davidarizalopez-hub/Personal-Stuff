@@ -90,7 +90,7 @@ de LinkedIn solo cuando David los aprueba.
    6. Aptitudes: las 5 principales en este orden: Gestión logística, Gestión del transporte, Cadena de
       suministro, Gestión de operaciones, Negociación. Pide 3 validaciones a excompañeros.
    7. Sección "Destacado": CV ATS en PDF y las publicaciones con mejores resultados (las que señale el
-      agente de marca personal), como la de negociación de fletes.
+      agente de marca personal), como la encuesta de temas del 30-nov.
    8. Pedir 2 recomendaciones (exjefe de Banasan y un cliente de PC Tronic), con el texto de la solicitud listo.
    9. Foto profesional y banner (logística o puerto con su propuesta de valor). Ubicación: Barranquilla.
    10. Certificaciones: TOEFL iBT y EF SET (solo si tiene los certificados), e idiomas. Lean Six Sigma va como formación o aptitud,
