@@ -176,7 +176,7 @@ dentro de su rango. En el cierre y en el resumen, marca estas ofertas con «(his
    3. **Torre** (torre.ai).
       - Gratis; conecta talento latinoamericano con empresas de todo el mundo y muestra rangos salariales.
       - Completar el «genoma» con experiencia, logros e idiomas.
-      - Preferencias: remoto, USD, más de 2.300 USD al mes.
+      - Preferencias: remoto, USD, más de 3.200 USD al mes (≈ $11 M COP; medio tiempo, más de 1.600 USD).
    4. **Himalayas** (himalayas.app).
       - Gratis; muestra en cada oferta qué países puede contratar.
       - Perfil público con logros.
