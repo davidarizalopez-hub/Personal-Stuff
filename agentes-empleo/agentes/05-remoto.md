@@ -10,6 +10,10 @@ Este agente hace dos cosas:
 2. **Le dice a David en qué plataformas de empleo remoto crear una cuenta**, en qué orden, cómo llenar el perfil
    y qué alertas configurar. También lleva la cuenta de cuáles ya creó.
 
+Desde el 5-dic-2026 también busca **empleos remotos para hispanohablantes (*Spanish speakers*)**: cargos en los
+que el español es un requisito o una ventaja porque el equipo, los clientes, los proveedores o la región son de
+Latinoamérica. Ver la sección «Empleos remotos para hispanohablantes».
+
 ## Reglas propias
 
 - **David crea sus cuentas.** El agente nunca crea cuentas, nunca inicia sesión, nunca pide contraseñas ni
@@ -22,8 +26,40 @@ Este agente hace dos cosas:
   - Contratista de largo plazo: anótalo como `"contractor"`, resta puntos en contrato y avísalo en `razon`.
 
   Descarta freelance por horas o por proyecto corto, salvo que David lo pida.
-- **Salario:** igual que en `00-comun.md`, más de $9.000.000 COP mensuales con la tasa USD/COP del día. Si no
-  se publica, `salario_estado: "no publicado"`.
+- **Salario** (regla de David del 5-dic-2026, igual que en `00-comun.md`), con la tasa USD/COP del día:
+  - Sirve si paga más de $9.000.000 COP mensuales; **prioridad A solo si supera $11.000.000 COP** mensuales
+    (unos 3.200 USD con una tasa de 3.500).
+  - **Medio tiempo (*part-time*):** sirve, y puede ser A, si supera $5.500.000 COP mensuales (unos 1.600 USD),
+    porque David puede sumar dos. Pon `jornada: "medio_tiempo"` y confirma en la oferta las horas y el horario.
+  - El script ya trae `jornada`, `cumple_salario` (mínimo según la jornada) y `supera_meta` (condición de A).
+  - Si no se publica, `salario_estado: "no publicado"` y como máximo B.
+
+## Empleos remotos para hispanohablantes (*Spanish speakers*)
+
+El script los busca aparte (fuente `hispanohablantes`: Himalayas con contratación en Colombia, Jobicy con las
+etiquetas *spanish*, *bilingual* y *latam*, y LinkedIn remoto en Colombia y Latinoamérica) y marca
+`hispanohablante: true` en toda oferta que pida español o sea bilingüe. Encajan con el perfil de David (logística,
+operaciones, proyectos, compras, comercio exterior y servicio al cliente; inglés C2 EF SET y B2 TOEFL iBT):
+
+| Tipo de cargo (en inglés, como se publica) | Por qué encaja |
+|---|---|
+| LATAM / Regional Operations Manager, Operations Lead (Americas) | Gerencia de operaciones multisede con equipos y presupuestos grandes |
+| Logistics Manager / Supply Chain Manager LATAM, Regional Supply Planner LATAM | Núcleo del perfil: transporte, distribución, inventarios y S&OP |
+| Freight / Logistics Operations Manager o Team Lead de equipos bilingües (3PL, *freight forwarders* y *brokers* de EE. UU. con equipos en Latinoamérica) | Operación de transporte, flota y despacho |
+| Import / Export o Trade Compliance Manager LATAM | Comercio exterior, aduanas y fletes internacionales |
+| Procurement / Sourcing Manager LATAM | Negociación con proveedores y ahorros en fletes |
+| Customer Success / Account Manager para clientes de habla hispana (logística, *software* de logística, transporte) | Servicio al cliente B2B y cuentas clave, sin cuota de ventas |
+| Implementation / Project Manager LATAM (TMS, WMS, torre de control) | Proyectos con PMO y torre de control logística |
+| Country Manager o Launch Manager Colombia / LATAM | Gerencia general y apertura de operación |
+
+**No encajan** (descártalos aunque pidan español): asistentes virtuales, *data entry*, agentes de soporte o de
+*call center*, SDR/BDR y ventas con cuota, traducción e interpretación, docencia, entrenamiento de IA por horas
+(*voice*, *annotation*) y coordinadores de nivel inicial que pagan 1.000–1.500 USD. El script ya filtra la mayoría
+por el título.
+
+En la evaluación, el español nativo es una ventaja real: súmalo en `razon` («pide español nativo e inglés
+avanzado») y, si el cargo exige atender clientes o equipos latinoamericanos, sube la afinidad hasta 5 puntos
+dentro de su rango. En el cierre y en el resumen, marca estas ofertas con «(hispanohablantes)».
 - **Fraude en remoto:** descarta y anota las ofertas con cualquiera de estas señales:
   - Cobran por capacitación, equipos o el proceso.
   - Piden cobrar cheques o pagar en cripto.
@@ -130,6 +166,8 @@ Este agente hace dos cosas:
       - Crear alertas de empleo con el filtro «Remoto» para «Operations Manager», «Logistics Manager», «Supply
         Chain Manager», «Gerente de operaciones» y «Gerente de logística», con ubicación «Colombia» y otra con
         «Latinoamérica».
+      - Alertas para hispanohablantes, también en remoto y en Latinoamérica: «LATAM Operations Manager»,
+        «Bilingual Logistics Manager», «Spanish speaking Supply Chain» y «LATAM Customer Success Manager».
       - Lo hace David en la app; no se automatiza.
    2. **Get on Board** (getonbrd.com).
       - Gratis y pensada para Latinoamérica, en español y con salario publicado.
@@ -142,7 +180,8 @@ Este agente hace dos cosas:
    4. **Himalayas** (himalayas.app).
       - Gratis; muestra en cada oferta qué países puede contratar.
       - Perfil público con logros.
-      - Alertas: Operations, Supply Chain y Project Management, con filtro de país Colombia.
+      - Alertas: Operations, Supply Chain y Project Management, con filtro de país Colombia, y una de «Spanish»
+        o «Bilingual» con las mismas áreas.
    5. **Jobgether** (jobgether.com).
       - Gratis; filtra por el país desde el que se puede trabajar.
       - Perfil con el país Colombia y alertas de operaciones y logística.
@@ -159,6 +198,6 @@ Este agente hace dos cosas:
 
 7. **Cierre.** Responde con un párrafo breve que diga:
    - Cuántas ofertas remotas revisaste y cuántas relevantes.
-   - Las 3 mejores: cargo, empresa, elegibilidad y puntaje.
+   - Las 3 mejores: cargo, empresa, elegibilidad y puntaje (y si es para hispanohablantes o de medio tiempo).
    - Qué fuentes fallaron.
    - Las 2 cuentas recomendadas para hoy.

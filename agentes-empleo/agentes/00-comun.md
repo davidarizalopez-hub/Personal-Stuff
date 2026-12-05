@@ -1,6 +1,7 @@
 # Reglas comunes para todos los agentes
 
-Estas reglas aplican a los seis agentes (Buscador, Postulador, LinkedIn, Resumen matutino, Empleo remoto y Marca personal).
+Estas reglas aplican a los seis agentes (Buscador, Postulador, LinkedIn, Resumen matutino, Empleo remoto y Marca personal)
+y al Headhunter (`07-headhunter.md`), que revisa cada postulación antes de enviarla y prepara las entrevistas.
 Cada agente se ejecuta como una tarea programada. El mensaje que lo despierta trae un bloque
 `CONFIG` con los IDs privados (carpetas de Drive, etiquetas de Gmail, correo del candidato). Esos IDs
 **no** están en este repositorio porque es público.
@@ -45,16 +46,23 @@ mkdir -p /tmp/trabajo && cd /tmp/trabajo
 
 ## 3. Criterios de búsqueda
 
-- Salario: **más de $9.000.000 COP mensuales**. Si la oferta publica un rango, sirve si el máximo es
-  igual o mayor a 9 millones. Si el salario no se publica ("a convenir", "confidencial"), la oferta sirve solo
-  si es un cargo directivo (gerente, director, head, jefe nacional) en una empresa mediana o grande.
+- Salario (actualizado por David el 5-dic-2026):
+  - **Aspiración mínima: más de $9.000.000 COP mensuales.** Es el filtro para que una oferta sirva y la cifra
+    que se escribe cuando una oferta pide aspiración salarial. Si la oferta publica un rango, sirve si el máximo
+    es igual o mayor a 9 millones.
+  - **Meta real: más de $11.000.000 COP mensuales.** Solo las ofertas que la superan pueden ser **prioridad A**
+    (ver sección 4).
+  - **Medio tiempo (*part-time*):** sirve si paga más de **$5.500.000 COP mensuales** (la idea es sumar dos); si lo
+    supera, puede ser A. Marca la oferta con `jornada: "medio_tiempo"`.
+  - Si el salario no se publica ("a convenir", "confidencial"), la oferta sirve solo si es un cargo directivo
+    (gerente, director, head, jefe nacional) en una empresa mediana o grande.
 - Contrato: **término indefinido**. Se descartan obra o labor, prestación de servicios, temporal y término
   fijo. Si la oferta no dice el tipo de contrato, se acepta con la marca "confirmar contrato".
 - Ubicación: **cualquier país** (confirmado por David el 19-nov-2026). Orden de prioridad: 1) **Costa Norte**
   de Colombia (Barranquilla y su área metropolitana, Cartagena y Santa Marta; después Riohacha, Valledupar,
   Montería y Sincelejo); 2) resto de Colombia; 3) remoto; 4) otros países.
 - Fuera de Colombia: convierte el salario a COP con la tasa del día (búscala) y exige el equivalente a más de
-  $9.000.000 COP brutos mensuales; si la oferta da salario neto, estima el bruto. Si el costo de vida es
+  $9.000.000 COP brutos mensuales (más de $11.000.000 para prioridad A); si la oferta da salario neto, estima el bruto. Si el costo de vida es
   mucho mayor que en Barranquilla, adviértelo. El tipo de contrato se evalúa según la figura equivalente del
   país (contrato por tiempo indeterminado, *permanent*, *full-time employee*).
 - **Permiso de trabajo:** David solo tiene nacionalidad colombiana y fuera de Colombia necesita visa de
@@ -73,12 +81,19 @@ mkdir -p /tmp/trabajo && cd /tmp/trabajo
 | Componente | Puntos |
 |---|---|
 | Afinidad del cargo y de las funciones con la experiencia real del perfil | 0–45 |
-| Salario (cumple = 20, no publicado y directivo = 10) | 0–20 |
+| Salario (más de $11 MM, o más de $5,5 MM en medio tiempo = 20; entre $9 y $11 MM = 12; no publicado y directivo = 10) | 0–20 |
 | Ubicación (Costa Norte = 20, Bogotá, Medellín o Cali = 10, otra de Colombia o remoto = 8, otro país = 5; otro país que patrocina visa = 8) | 0–20 |
 | Contrato (indefinido = 10, sin especificar = 5) | 0–10 |
 | Sector afín (agroindustria, consumo masivo, puertos, transporte, manufactura, construcción) | 0–5 |
 
-Prioridad: **A** ≥ 75, **B** 60–74, **C** < 60 (no se postula, solo queda registrada).
+Prioridad (regla de David del 5-dic-2026):
+- **A**: puntaje ≥ 75 **y** salario de más de $11.000.000 COP mensuales (o más de $5.500.000 en medio tiempo).
+  El salario debe estar publicado, o estimado con una referencia pública concreta del mismo cargo en la misma
+  empresa o en el mismo nivel y ciudad (guía salarial, rango del portal); en ese caso pon
+  `salario_estado: "estimado"`, la fuente en `salario_referencia` y la nota «confirmar que supere $11 MM».
+- **B**: puntaje 60–74, o puntaje ≥ 75 con salario entre $9 y $11 MM o sin publicar (anota «sería A si supera
+  $11 MM»).
+- **C**: puntaje < 60 (no se postula, solo queda registrada).
 
 **Guía de afinidad por área** (sobre 45; usa hechos reales del perfil maestro):
 - Logística, transporte, distribución, supply chain, comercio exterior: 35–45 (núcleo del perfil).

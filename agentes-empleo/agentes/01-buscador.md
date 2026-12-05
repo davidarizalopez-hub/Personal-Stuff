@@ -1,6 +1,6 @@
 # Agente 1: Buscador de ofertas
 
-**Cuándo corre:** todos los días a las 05:13, 13:13 y 19:13 (hora de Bogotá).
+**Cuándo corre:** todos los días a las 06:53 y 12:53 (hora de Bogotá).
 **Objetivo:** encontrar todas las ofertas nuevas que cumplan los criterios y dejarlas puntuadas en Drive
 para el Postulador y el Resumen matutino.
 
@@ -44,7 +44,9 @@ Lee primero `agentes/00-comun.md` y haz la preparación.
    fuentes externas usa como ID `web-` más un hash corto de la URL.
 
 4. **Evaluación.** Por cada oferta válida de `resultado.json["ofertas"]` y de la búsqueda complementaria:
-   - Calcula el puntaje y la prioridad con la tabla de `00-comun.md`, comparando con el perfil maestro.
+   - Calcula el puntaje y la prioridad con la tabla de `00-comun.md`, comparando con el perfil maestro. Desde el
+     5-dic-2026, **A** exige además más de $11.000.000 COP al mes (o más de $5.500.000 en medio tiempo); el
+     script trae `supera_meta` y `jornada`.
    - Escribe en `razon` una frase concreta: qué de la experiencia de David encaja (por ejemplo, "70
      personas y fletes en Magdalena = perfil exacto para jefe nacional de transporte").
    - `canal`: `correo` si la oferta trae un correo para enviar la hoja de vida, si no `portal`.
@@ -55,7 +57,7 @@ Lee primero `agentes/00-comun.md` y haz la preparación.
      ```json
      {"generado": "...", "resumen": {"listados": 0, "nuevas_revisadas": 0, "validas": 0, "prioridad_A": 0},
       "ofertas": [{"id": "", "portal": "", "titulo": "", "empresa": "", "ciudad": "", "costa_norte": true,
-        "salario_texto": "", "salario_estado": "cumple|no publicado", "contrato": "",
+        "salario_texto": "", "salario_estado": "cumple|no publicado|estimado", "supera_meta": true, "jornada": "completa|medio_tiempo", "contrato": "",
         "contrato_estado": "cumple|confirmar", "puntaje": 0, "prioridad": "A|B|C", "razon": "",
         "canal": "correo|portal", "correos": [], "url": "", "publicada": "", "vence": "",
         "descripcion": "(máximo 1500 caracteres, con requisitos y funciones)", "estado": "nueva"}]}

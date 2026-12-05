@@ -13,7 +13,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-SALARIO_MIN = 9_000_000
+SALARIO_MIN = 9_000_000           # aspiración mínima (tiempo completo)
+SALARIO_META = 11_000_000         # meta real de David desde el 5-dic-2026: condición para prioridad A
+SALARIO_MEDIO_TIEMPO = 5_500_000  # medio tiempo: sirve (y puede ser A) si supera esto
+MEDIO_TIEMPO = re.compile(r"(medio tiempo|media jornada|tiempo parcial|part.?time)")
 
 CARGOS = [
     # Logística, transporte y cadena de abastecimiento
@@ -354,12 +357,15 @@ def clasificar(o):
         mn, mx = parse_pesos(o.get("salario_texto", ""))
         o["salario_min"], o["salario_max"] = mn, mx
     mx = o.get("salario_max")
+    o["jornada"] = "medio_tiempo" if MEDIO_TIEMPO.search(norm(o.get("titulo", "") + " " + o.get("descripcion", "")[:1500])) else "completa"
+    minimo, meta = (SALARIO_MEDIO_TIEMPO, SALARIO_MEDIO_TIEMPO) if o["jornada"] == "medio_tiempo" else (SALARIO_MIN, SALARIO_META)
     if mx is None:
         o["salario_estado"] = "no publicado"
-    elif mx >= SALARIO_MIN:
+    elif mx >= minimo:
         o["salario_estado"] = "cumple"
     else:
         o["salario_estado"] = "bajo"
+    o["supera_meta"] = (mx > meta) if mx is not None else None  # condición para prioridad A
     c = o.get("contrato", "no especificado")
     o["contrato_estado"] = "cumple" if c == "indefinido" else ("confirmar" if c == "no especificado" else "no cumple")
     o["costa_norte"] = any(k in norm(o.get("ciudad", "") + " " + o.get("titulo", "")) for k in COSTA)
@@ -408,7 +414,8 @@ def main():
             todas.update(r)
     def salario_listado_bajo(o):
         mn, mx = parse_pesos(o.get("salario_texto", ""))
-        return mx is not None and mx < SALARIO_MIN
+        umbral = SALARIO_MEDIO_TIEMPO if MEDIO_TIEMPO.search(norm(o.get("titulo", ""))) else SALARIO_MIN
+        return mx is not None and mx < umbral
     candidatas = [o for k, o in todas.items() if k not in vistas and titulo_relevante(o.get("titulo", ""))
                   and not salario_listado_bajo(o)]
     # Prioriza Costa Norte primero para los detalles

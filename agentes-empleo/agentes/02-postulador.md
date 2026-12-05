@@ -23,7 +23,8 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
    {"fecha": "AAAA-MM-DD HH:MM", "oferta_id": "", "empresa": "", "cargo": "", "ciudad": "", "url": "",
     "canal": "correo|portal", "correo_destino": "", "thread_id": "", "message_id": "",
     "cv_pdf_url": "", "cv_docx_url": "", "carta_pdf_url": "", "carta_docx_url": "", "puntaje": 0, "prioridad": "A|B",
-    "estado": "enviada|pendiente_envio|lista_para_portal|aplicada_por_david|seguimiento_enviado|respondio|entrevista|descartada",
+    "estado": "enviada|pendiente_envio|lista_para_portal|revision_headhunter|aplicada_por_david|seguimiento_enviado|respondio|entrevista|descartada",
+    "revision_headhunter": {"puntaje": 0, "rondas": 0, "aprobado": false},
     "seguimiento_fecha": "", "notas": ""}
    ```
    Cuenta cuántos correos de postulación y de seguimiento lleva hoy.
@@ -145,7 +146,22 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
      oferta siga abierta, genérales la carta en esta ejecución (máximo 6, primero las de prioridad A) y
      actualiza la entrada en el registro.
 
-4. **Envío por correo** (canal `correo`, dentro del tope):
+3c. **Revisión del headhunter (obligatoria, pedido de David del 5-dic-2026).** Ningún correo se envía y ninguna
+   postulación se deja `lista_para_portal` sin que un headhunter apruebe el CV, la carta y el correo con **95 o más
+   sobre 100**. Sigue `agentes/07-headhunter.md` (modo 1):
+   - Arma `/tmp/trabajo/revision_<id>/` con la oferta, los JSON y el texto de los PDF (`pdftotext -layout`), la
+     carta y el correo que vas a enviar (asunto, destinatario y cuerpo).
+   - Lanza el subagente headhunter con la herramienta Agent (`subagent_type: "general-purpose"`) y el encargo que
+     indica `07-headhunter.md`. Lanza en paralelo las revisiones de varias postulaciones.
+   - Si no aprueba: aplica las correcciones que tengan fuente real en el perfil maestro, regenera los PDF, anota en
+     `ronda.txt` qué cambiaste y qué rechazaste (y por qué) y pide otra ronda. Máximo 3 rondas.
+   - Si tras 3 rondas no llega a 95, no lo envíes: regístralo con `estado: revision_headhunter` y los hallazgos
+     pendientes en `notas`.
+   - Aplica también a los envíos pendientes (`pendiente_envio`) y a las capturas de LinkedIn (paso 5b) que aún no
+     tengan una revisión aprobada, y a los CV y cartas que regeneres.
+   - Guarda en cada entrada `revision_headhunter: {"puntaje", "rondas", "aprobado"}`.
+
+4. **Envío por correo** (canal `correo`, dentro del tope, solo con la revisión del paso 3c aprobada):
    - Asunto: si la oferta pide un asunto, úsalo exactamente. Si no: `Postulación: <Cargo> - David Ariza López`.
    - Cuerpo en español, cordial y directo, de 120 a 170 palabras, sin emojis:
      saludo ("Respetado equipo de selección de <Empresa>:" o el nombre del reclutador si aparece) →
@@ -166,8 +182,8 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
    - Ponle la etiqueta `CONFIG.ETIQUETA_POSTULACIONES` al mensaje enviado (`label_message`).
    - Registra la entrada con `estado: enviada`, `thread_id` y `message_id`.
 
-5. **Canal portal:** registra la entrada con `estado: lista_para_portal`, la URL de la oferta y los
-   enlaces del CV y de la carta. El Resumen matutino se los presenta a David para que aplique (en el campo
+5. **Canal portal:** con la revisión del paso 3c aprobada, registra la entrada con `estado: lista_para_portal`,
+   la URL de la oferta y los enlaces del CV y de la carta. El Resumen matutino se los presenta a David para que aplique (en el campo
    "carta de presentación" o "mensaje al reclutador" del portal puede pegar el texto de la carta o subir el PDF).
 
 5b. **Vacantes de publicaciones de LinkedIn (capturas que sube David).** En `CONFIG.CARPETA_RAIZ` está la
@@ -204,5 +220,6 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
    **completo** (lo anterior más lo nuevo y los cambios de estado) a `CONFIG.CARPETA_POSTULACIONES`
    (`text/plain`, sin conversión). Nunca borres entradas.
 
-8. **Cierre:** un párrafo con los correos enviados (empresa y cargo), los CV y cartas listos para portal, las
-   cartas pendientes que generaste, los seguimientos y las respuestas recibidas.
+8. **Cierre:** un párrafo con los correos enviados (empresa y cargo, con el puntaje del headhunter), los CV y cartas
+   listos para portal, las postulaciones retenidas en `revision_headhunter` (y por qué), las cartas pendientes que
+   generaste, los seguimientos y las respuestas recibidas.
