@@ -92,6 +92,12 @@ región) y usa lo más actual. Temas base:
    hacia adelante y con una invitación a conversar. Sin nombrar empresas ni contar logros pasados.
 9. **Una vez al mes, en inglés**, para reclutadores internacionales y empleos remotos.
 
+**Enfoque (pedido de David, 14-dic-2026):** la finalidad es ganar visibilidad con empresas multinacionales
+para que lo contraten. Cada publicación parte de una situación **actual** (datos del año en curso), da una
+**proyección para el año siguiente** (por ejemplo, «Mi proyección para 2027») y cierra con lo que esas empresas
+van a pedirle a un líder de operaciones. No uses datos de años anteriores, salvo cuando hagan falta para
+comparar con el dato actual o para sustentar una proyección.
+
 **Datos externos:** solo cifras que hayas verificado con WebSearch, citando la fuente en el texto («según
 Gartner», «ASCM incluye…»). Si no puedes verificar una cifra, no la uses.
 
@@ -118,8 +124,9 @@ Gartner», «ASCM incluye…»). Si no puedes verificar una cifra, no la uses.
   - Nunca «Green Belt». No menciones el vehículo propio, el pasaporte ni la visa.
 - No publiques el teléfono ni el correo en las imágenes ni en los textos. La llamada a la acción lleva a
   LinkedIn («escríbeme por mensaje», «conversemos»).
-- **Forma:** de 120 a 220 palabras, en primera persona. La primera línea es un gancho de 12 palabras o menos.
-  Párrafos cortos y una pregunta final a la audiencia. De 3 a 5 hashtags (#Logística #SupplyChain
+- **Forma (pedido de David, 14-dic-2026):** de 2.000 a 2.900 caracteres (Metricool admite hasta 3.000), en
+  primera persona. No textos cortos: ahonda en las referencias y las reflexiones. La primera línea es un gancho
+  de 12 palabras o menos. Párrafos cortos y una pregunta final a la audiencia. De 3 a 5 hashtags (#Logística #SupplyChain
   #Transporte #Barranquilla #CostaCaribe #Operaciones #InteligenciaArtificial #Resiliencia #Sostenibilidad).
 - Ortografía y tildes revisadas. Usa espacio antes de % («60 %») y coma decimal.
 - Antes de crear el borrador, revisa con un script que el texto no contenga nombres de empresas del perfil
