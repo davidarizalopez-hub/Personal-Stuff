@@ -23,11 +23,12 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
    {"fecha": "AAAA-MM-DD HH:MM", "oferta_id": "", "empresa": "", "cargo": "", "ciudad": "", "url": "",
     "canal": "correo|portal", "correo_destino": "", "thread_id": "", "message_id": "",
     "cv_pdf_url": "", "cv_docx_url": "", "carta_pdf_url": "", "carta_docx_url": "", "puntaje": 0, "prioridad": "A|B",
-    "estado": "enviada|pendiente_envio|lista_para_portal|revision_headhunter|aplicada_por_david|seguimiento_enviado|respondio|entrevista|descartada",
+    "estado": "enviada|pendiente_envio|pendiente_confirmar|lista_para_portal|revision_headhunter|aplicada_por_david|seguimiento_enviado|respondio|entrevista|descartada",
     "revision_headhunter": {"puntaje": 0, "rondas": 0, "aprobado": false},
     "seguimiento_fecha": "", "notas": ""}
    ```
    Cuenta cuántos correos de postulación y de seguimiento lleva hoy.
+   **Pendientes de aprobación:** las entradas `pendiente_confirmar` no se envían hasta que David dé el OK.
    **Envíos pendientes:** las entradas con `estado: pendiente_envio` ya tienen CV y carta generados (se prepararon
    cuando el tope diario estaba lleno). Envíalas primero, dentro del tope, con el formato del paso 4 y los PDF de
    `cv_pdf_url` y `carta_pdf_url` (descárgalos con `download_file_content`); usa el asunto que indique `notas`.
@@ -170,8 +171,13 @@ Lee primero `agentes/00-comun.md` y haz la preparación (incluye leer el perfil 
      Colombia: "Soy de nacionalidad colombiana y tengo plena disponibilidad para trasladarme a <ciudad>; para
      ello requeriría el patrocinio del permiso de trabajo") → invitación a conversar → firma: David Ariza López, Ingeniero Industrial, Esp. en Logística Empresarial,
      +57 300 274 0653, linkedin.com/in/davidarizalpz.
-     Si la oferta pide aspiración salarial, escribe: "Mi aspiración salarial es superior a $9.000.000
-     mensuales, negociable según el paquete integral." Si no la pide, no menciones salario.
+     Si la oferta pide aspiración salarial **o no publica el salario** ("a convenir"), escribe: "Mi aspiración
+     salarial es superior a $11.000.000 mensuales." Si la oferta publica un salario, no menciones salario.
+   - **Antes de enviar, aplica la regla de aprobación de `00-comun.md` (sección 3, 16-dic-2026):** más de $11 MM o
+     sin publicar → envía; publicado entre $8 y $11 MM, o correo personal sin empresa identificable → no envíes:
+     registra `estado: pendiente_confirmar` con el CV, la carta, el asunto y el cuerpo del correo en `notas`, y el
+     Resumen se la muestra a David. Cuando David dé el OK (en el chat o respondiendo el
+     resumen), envíala tal cual dentro del tope y pásala a `enviada`.
    - El cuerpo del correo es una nota breve; la carta adjunta es la que desarrolla la motivación. Antes de la
      invitación a conversar, menciona: "Adjunto mi hoja de vida y una carta de presentación para el cargo."
    - Envía con `send_message`: `to` = el correo de la oferta, `body` en texto plano y `htmlBody` con el

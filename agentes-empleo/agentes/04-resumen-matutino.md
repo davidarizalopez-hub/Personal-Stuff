@@ -64,6 +64,11 @@ versión corta (empresa, 3 preguntas clave y 2 recursos) y se amplían el día a
   2. **Números del día:** correos enviados (24 horas y en total), CV listos para portal, ofertas nuevas
      revisadas y válidas, respuestas, y días que faltan para el 1 de diciembre.
   3. **Ofertas destacadas para seguimiento** (la lista de arriba).
+  3b. **Para tu OK (regla de David del 16-dic-2026):** las entradas `pendiente_confirmar` del registro (salario
+     publicado entre $8 y $11 MM, captura por debajo de $8 MM o correo personal sin empresa identificable),
+     numeradas: empresa, cargo, ciudad, salario, puntaje, motivo de la espera y enlace a la oferta o captura. Pídele
+     que responda «enviar 1, 3…» o «descartar 2». Las de más de $11 MM o sin salario publicado ya salieron solas:
+     no las pongas aquí.
   4. **Aplica hoy en portales:** las postulaciones `lista_para_portal` (máximo 6, primero las de prioridad A),
      numeradas. Cada una con un enlace **"Ver oferta y postularme"** a la URL de la oferta (no al CV) y los
      nombres del CV y de la carta de presentación que debe adjuntar (y del CV en inglés si la oferta es fuera de Colombia). **Adjunta al correo los PDF del CV y de la
